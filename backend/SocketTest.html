@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Socket Test</title>
+</head>
+<body>
+
+<h2>Movie Booking Events</h2>
+
+<div id="status"></div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+<script>
+
+const socket = io("http://localhost:5000");
+
+socket.on("connect", () => {
+
+    document.getElementById("status").innerHTML =
+        "Connected : " + socket.id;
+
+});
+
+socket.on("bookingConfirmed", (data) => {
+
+    alert("Booking Confirmed");
+
+    console.log(data);
+
+});
+
+</script>
+
+</body>
+</html>
