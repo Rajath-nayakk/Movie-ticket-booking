@@ -27,6 +27,7 @@ router.post(
 // ===============================
 router.post(
   "/cancel-booking",
+  validateBooking,
   bookingController.cancelBooking
 );
 
